@@ -84,7 +84,11 @@ while (format[i] != '\0')
         i++; /*help with both %%*/
         count++; /* only 1 character printed*/
     }
-    
+    else if (format[i] == '%' && format[i + 1] == '\0')
+    {
+        va_end(args); /* cleans up the arguments*/
+        return (-1);  /*detects incomplete format specifier*/
+    }
     else
     {
      write(1, &format[i], 1); 
