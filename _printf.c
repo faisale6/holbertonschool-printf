@@ -23,6 +23,10 @@ void printchar(char c)
  */
 int printstring(char * s, int j)
 {
+    if (s == NULL) /*checks if s is null. to prevent accessing invalid memory*/
+    {
+        s = "(null)";
+    }
     while (*s != '\0')
     {
         printchar(*s);
