@@ -1,0 +1,6 @@
+.vscode/
+main.c
+printf
+printf.dSYM/
+test
+test.c
