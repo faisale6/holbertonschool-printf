@@ -113,7 +113,8 @@ while (format[i] != '\0')
         va_end(args); /* cleans up the arguments*/
         return (-1);  /*detects incomplete format specifier*/
     }
-    else if (format[i] == '%' && format[i + 1] == 'd')
+    else if (format[i] == '%' && format[i + 1] == 'd' 
+            ||format[i] == '%' && format[i + 1] == 'i')
     {
        n = va_arg(args, int);
        count+= printnum(n);
