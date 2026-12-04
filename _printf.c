@@ -44,17 +44,18 @@ printchar('%');
 int printnum(int n)
 {
   int count = 0;
+  unsigned int num;
    if(n < 0)
    {
      printchar('-');
-     n = -n;
+     num = -n;
      count++;
    }
-   if(n /10)
+   if(num /10)
    {
-     count+= printnum(n /10);
+     count+= printnum(num /10);
    }
-   printchar((n % 10) + '0');
+   printchar((num % 10) + '0');
    count++;
 
    return (count);
