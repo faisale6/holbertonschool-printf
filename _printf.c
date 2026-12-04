@@ -40,6 +40,25 @@ void percentage(void)
 {
 printchar('%'); 
 }
+
+void printnum(int n)
+{
+  int count = 0;
+   if(n < 0)
+   {
+     printchar('-');
+     n = -n;
+     count++;
+   }
+   if(n /10)
+   {
+     count+= printnum(n /10);
+   }
+   printchar((n % 10) + '0');
+   count++;
+
+   return (count);
+}
 /**
  * _printf - a function that produces output 
  * @format: pointer to the format string
@@ -54,6 +73,7 @@ unsigned int i = 0; /* Current position in format string*/
 int count = 0; /* Number of characters printed*/
 char c; /* Stores a character*/
 char *s;
+int n;
 /* ensures the pointer is valid so that it is not NULL*/
 if (format == NULL)
 {
@@ -88,6 +108,11 @@ while (format[i] != '\0')
     {
         va_end(args); /* cleans up the arguments*/
         return (-1);  /*detects incomplete format specifier*/
+    }
+    else if (format[i] == 'd' && format[i + 1] == '\0')
+    {
+       n = va_arg(args, int);
+       count+= printnum(n);
     }
     else
     {
