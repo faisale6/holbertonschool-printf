@@ -41,7 +41,7 @@ void percentage(void)
 printchar('%'); 
 }
 
-void printnum(int n)
+int printnum(int n)
 {
   int count = 0;
    if(n < 0)
