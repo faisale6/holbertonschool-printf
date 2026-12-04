@@ -113,6 +113,7 @@ while (format[i] != '\0')
     {
        n = va_arg(args, int);
        count+= printnum(n);
+       i++;
     }
     else
     {
