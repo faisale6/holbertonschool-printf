@@ -50,6 +50,9 @@ int printnum(int n)
      printchar('-');
      num = -n;
      count++;
+   } else 
+   {
+     num = n;
    }
    if(num /10)
    {
