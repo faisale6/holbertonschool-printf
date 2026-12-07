@@ -4,19 +4,20 @@
 #include <unistd.h>
 
 /**
- * printchar - a function that specifies %c
- * @c: reference character passed into it.
- *
+ * printchar - Prints a single character
+ * @c: Character to be printed
  */
-
-void printchar(char c) { write(1, &c, 1); }
+void printchar(char c)
+{
+	write(1, &c, 1);
+}
 
 /**
- * printstring - a function that specifies %s
- * @s: pointer to character array
- * @j: tracks amount of characters printed
+ * printstring - Prints a string
+ * @s: Pointer to the character array
+ * @j: Tracks the number of characters printed
  *
- * Return: number of characters printed
+ * Return: Number of characters printed
  */
 int printstring(char *s, int j)
 {
@@ -36,13 +37,16 @@ int printstring(char *s, int j)
 /**
  * percentage - Prints a single percentage sign
  */
-void percentage(void) { printchar('%'); }
+void percentage(void)
+{
+	printchar('%');
+}
 
 /**
  * printnum - Prints a signed decimal integer using recursion
  * @n: The integer to be printed
  *
- * Return: The total number of characters printed, including the sign
+ * Return: Number of characters printed, including the sign
  */
 int printnum(int n)
 {
@@ -52,7 +56,7 @@ int printnum(int n)
 	if (n < 0)
 	{
 		printchar('-');
-		num = -n;
+		num = -(unsigned int)n;
 		count++;
 	}
 	else
@@ -68,70 +72,47 @@ int printnum(int n)
 
 	return (count);
 }
+
 /**
- * _printf - a function that produces output
- * @format: pointer to the format string
- * @...: Accepts a variable number of arguments
+ * _printf - Produces formatted output
+ * @format: Pointer to the format string
  *
- * Return: the number of characters printed
+ * Return: Number of characters printed, or -1 on invalid format
  */
 int _printf(const char *format, ...)
 {
 	va_list args;
 	unsigned int i = 0;
 	int count = 0;
-	char c;
-	char *s;
-	int n;
 
 	if (format == NULL)
-	{
 		return (-1);
-	}
-
 	va_start(args, format);
-
 	while (format[i] != '\0')
 	{
-		if (format[i] == '%' && format[i + 1] == 'c')
-		{
-			c = va_arg(args, int);
-			printchar(c);
-
-			i++;
-			count++;
-		}
-
-		else if (format[i] == '%' && format[i + 1] == 's')
-		{
-			s = va_arg(args, char *);
-			count += printstring(s, 0);
-			i++;
-		}
-		else if (format[i] == '%' && format[i + 1] == '%')
-		{
-			percentage();
-			i++;
-			count++;
-		}
-		else if (format[i] == '%' && format[i + 1] == '\0')
+		if (format[i] == '%' && format[i + 1] == '\0')
 		{
 			va_end(args);
 			return (-1);
 		}
-		else if ((format[i] == '%' && format[i + 1] == 'd') ||
-			 (format[i] == '%' && format[i + 1] == 'i'))
+		if (format[i] == '%' && format[i + 1] == 'c')
 		{
-			n = va_arg(args, int);
-			count += printnum(n);
+			printchar(va_arg(args, int));
+			count++;
 			i++;
 		}
+		else if (format[i] == '%' && format[i + 1] == 's')
+			count += printstring(va_arg(args, char *), 0), i++;
+		else if (format[i] == '%' && format[i + 1] == '%')
+			percentage(), count++, i++;
+		else if (format[i] == '%' &&
+			 (format[i + 1] == 'd' || format[i + 1] == 'i'))
+			count += printnum(va_arg(args, int)), i++;
 		else
 		{
-			write(1, &format[i], 1);
+			printchar(format[i]);
 			count++;
 		}
-
 		i++;
 	}
 	va_end(args);
