@@ -1,0 +1,52 @@
+.TH _PRINTF 3 "30/11/2026" "HOLBERTON"
+.SH NAME
+_printf \- Produces formatted output
+.SH SYNOPSIS
+.B #include "main.h"
+.PP 
+.B int _printf(const char *format, ...);
+.SH DESCRIPTION
+The _printf() function produces formatted output and sends its output to standard output (stdout).
+.PP
+The format parameter contains ordinary characters and conversion specifiers.
+.PP
+The function retrieves additional arguments using variadic macros and prints the retrieved values using the write() function.
+.SH "CONVERSION SPECIFIERS"
+.TP
+.B %c
+Prints a single character.
+.TP
+.B %s
+Prints a string. When a NULL pointer is passed, the function prints "(null)".
+.TP
+.B %%
+Prints a single percentage sign.
+.TP
+.B %d
+Prints a signed decimal integer.
+.TP
+.B %i
+Prints a signed decimal integer.
+.SH "RETURN VALUE"
+On successful execution, the _printf() function returns the number of characters printed.
+.PP 
+The terminating null byte is not included in the total number of characters printed.
+.PP
+The function returns -1 when the format pointer is NULL or when the format string ends with an unpaired percentage sign.
+.SH EXAMPLES
+.nf
+_printf("Hello World");
+_printf("%c", 'A');
+_printf("%s", "Hello");
+_printf("%%");
+_printf("%d", 123);
+_printf("%i", -123);
+.fi
+.SH "SEE ALSO"
+.BR printf (3),
+.BR write (2),
+.BR stdarg (3)
+.SH AUTHORS
+Faisal El-Masri
+.br
+Sam Smith
