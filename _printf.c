@@ -33,8 +33,17 @@ int printstring(char *s, int j)
 	return (j);
 }
 
+/**
+ * percentage - Prints a single percentage sign
+ */
 void percentage(void) { printchar('%'); }
 
+/**
+ * printnum - Prints a signed decimal integer using recursion
+ * @n: The integer to be printed
+ *
+ * Return: The total number of characters printed, including the sign
+ */
 int printnum(int n)
 {
 	int count = 0;
