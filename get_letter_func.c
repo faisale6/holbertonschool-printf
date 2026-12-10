@@ -6,7 +6,7 @@
  *
  * Return: A function if s = any of the letters otherwise return NULL
  */
-int (*get_letter_func(char *s))(va_list, int)
+int (*get_letter_func(char s))(va_list, int)
 {
     letters_t let[] = {
         {"c", printchar},

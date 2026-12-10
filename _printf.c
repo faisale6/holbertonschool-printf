@@ -38,20 +38,25 @@ int _printf(const char *format, ...)
 		if (format[i] == '%')
 		{
            func = get_letter_func(format[i + 1]);
-	
-		if (func != NULL)
-		{
-			count = func(args, count);
-			i++;
-		}
+		   if (func != NULL)
+		   {
+			 count = func(args, count);
+			 i++;
+		   }
+		   else 
+		   {
+			printchar(format[i]);
+			count++;
+		   }
 		} 
 		else 
 		{
-			printchar(format[i]);
-			count++;
+           printchar(format[i]);
+		   count++;
 		}
-		i++;
+	 i++;
 	}
+	
 	va_end(args);
 	return (count);
 }

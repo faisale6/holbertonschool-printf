@@ -63,7 +63,7 @@ int printnum_rec(unsigned int num)
 
    if (num / 10)
 	{
-		count += printnum(num / 10);
+		count += printnum_rec(num / 10);
 	}
 	printchar((num % 10) + '0');
 	return (count + 1);
@@ -81,7 +81,7 @@ int printnum(va_list args, int i)
     int n = va_arg(args, int);
 	unsigned int num;
 
-	if (i < 0)
+	if (n < 0)
 	{
 		printchar('-');
 		num = -(unsigned int)n;
