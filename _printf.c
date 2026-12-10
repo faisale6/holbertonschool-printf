@@ -22,9 +22,11 @@ int _printf(const char *format, ...)
 	va_list args;
 	unsigned int i = 0;
 	int count = 0;
+	int (*func)(va_list, int);
 
 	if (format == NULL)
 		return (-1);
+	
 	va_start(args, format);
 	while (format[i] != '\0')
 	{
@@ -35,8 +37,18 @@ int _printf(const char *format, ...)
 		}
 		if (format[i] == '%')
 		{
-           count += get_letter_func(format[i]);
-		   i++;
+           func = get_letter_func(format[i + 1]);
+	
+		if (func != NULL)
+		{
+			count = func(args, count);
+			i++;
+		}
+		} 
+		else 
+		{
+			printchar(format[i]);
+			count++;
 		}
 		i++;
 	}

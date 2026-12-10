@@ -1,5 +1,12 @@
 #include "main.h"
 
+/**
+ * print_c - prints the char
+ * @args: holds the next argument
+ * @i: keeps track of the count
+ *
+ * Return: Number of characters printed
+ */
 int print_c(va_list args, int i)
 {
     printchar(va_arg(args, int));
@@ -8,7 +15,7 @@ int print_c(va_list args, int i)
 
 /**
  * printstring - Prints a string
- * @s: Pointer to the character array
+ * @args: Holds the next argument
  * @i: Tracks the number of characters printed
  *
  * Return: Number of characters printed
@@ -30,63 +37,59 @@ int printstring(va_list args, int i)
 	return (i);
 }
 
+/**
+ * printpercent - prints the % sign
+ * @args: Holds the next argument
+ * @i: Keeps track of the count
+ *
+ * Return: Number of characters printed
+ */
+int printpercent(va_list args, int i)
+{
+	(void)args;
+	printchar('%');
+	return (i + 1);
+}
 
+/**
+ * printnum_rec - Prints a signed decimal integer using recursion
+ * @num: Holds the number we are printing
+ *
+ * Return: Number of characters printed
+ */
+int printnum_rec(unsigned int num)
+{
+   int count = 0;
+
+   if (num / 10)
+	{
+		count += printnum(num / 10);
+	}
+	printchar((num % 10) + '0');
+	return (count + 1);
+}
 
 /**
  * printnum - Prints a signed decimal integer using recursion
- * @n: The integer to be printed
+ * @args: Holds the next argument
+ * @i: Keeps track of the count
  *
- * Return: Number of characters printed, including the sign
+ * Return: Number of characters printed, starts the recursion function
  */
 int printnum(va_list args, int i)
 {
-	int count = 0;
+    int n = va_arg(args, int);
 	unsigned int num;
 
 	if (i < 0)
 	{
 		printchar('-');
-		num = -(unsigned int)i;
-		count++;
+		num = -(unsigned int)n;
+		i++;
 	}
 	else
 	{
 		num = n;
 	}
-	if (num / 10)
-	{
-		count += printnum(num / 10);
-	}
-	printchar((num % 10) + '0');
-	count++;
-
-	return (count);
-}
-
-int printnum(va_list args, int i)
-{
-	int count = 0;
-	unsigned int num;
-    unsigned int saved;
-
-	if (i < 0)
-	{
-		printchar('-');
-		num = -(unsigned int)i;
-		i++;
-	}
-	else
-	{
-		num = i;
-	}
-    saved = num;
-	while (num / 10)
-    {
-        num = num / 10;
-        count++;
-    }
-
-    write(1,saved+,count);
-
-	return (i + count);
+	return (i + printnum_rec(num));
 }
