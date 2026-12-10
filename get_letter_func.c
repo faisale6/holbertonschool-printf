@@ -9,7 +9,7 @@
 int (*get_letter_func(char s))(va_list, int)
 {
     letters_t let[] = {
-        {"c", printchar},
+        {"c", print_c},
         {"s", printstring},
         {"d", printnum},
         {"i", printnum},
